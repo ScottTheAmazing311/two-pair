@@ -34,3 +34,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+.env.local
+setup-db.mjs
+create-tables.mjs
+setup-db-rest.mjs
+check-schema.mjs

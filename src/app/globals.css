@@ -3,25 +3,110 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #0d1117;
+  --foreground: #e6e6e6;
+  --gold: #d4af37;
+  --gold-light: #e8c84a;
+  --felt-green: #1a3a2a;
+  --felt-dark: #0f2218;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  min-height: 100vh;
 }
 
+/* ------------------------------------------------
+   Custom scrollbar — dark, narrow, gold thumb
+   ------------------------------------------------ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d1117;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.35);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.55);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 55, 0.35) #0d1117;
+}
+
+/* ------------------------------------------------
+   Utility layers
+   ------------------------------------------------ */
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* Green felt texture — radial gradient mimicking casino felt */
+  .felt-texture {
+    background:
+      radial-gradient(
+        ellipse at 30% 20%,
+        rgba(37, 74, 54, 0.6) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse at 70% 80%,
+        rgba(37, 74, 54, 0.4) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        ellipse at 50% 50%,
+        #1a3a2a 0%,
+        #0f2218 100%
+      );
+  }
+
+  /* Card back — dark green with repeating diamond pattern */
+  .card-back {
+    background-color: #14412a;
+    background-image:
+      linear-gradient(45deg, rgba(10, 30, 18, 0.7) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(10, 30, 18, 0.7) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(10, 30, 18, 0.7) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(10, 30, 18, 0.7) 75%);
+    background-size: 20px 20px;
+    background-position:
+      0 0,
+      0 10px,
+      10px -10px,
+      -10px 0;
+    border: 2px solid rgba(212, 175, 55, 0.25);
+    border-radius: 8px;
+  }
+
+  /* Gold shimmer gradient for buttons */
+  .gold-shimmer {
+    background: linear-gradient(
+      110deg,
+      #b8942e 0%,
+      #d4af37 20%,
+      #e8c84a 40%,
+      #d4af37 60%,
+      #b8942e 80%,
+      #d4af37 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+    color: #0d1117;
+    font-weight: 600;
   }
 }
